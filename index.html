@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blue MarbleⅠ Retelling Practice (L1-L10)</title>
+    <style>
+        body { font-family: "Helvetica Neue", Arial, sans-serif; max-width: 900px; margin: 0 auto; padding: 20px; background-color: #f0f2f5; color: #333; line-height: 1.6; }
+        .container { background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        h1 { text-align: center; color: #2c3e50; margin-bottom: 30px; border-bottom: 3px solid #3498db; padding-bottom: 10px; }
+        
+        /* セレクター部分 */
+        .selector-group { display: flex; gap: 20px; align-items: center; margin-bottom: 25px; flex-wrap: wrap; justify-content: center; }
+        select { padding: 10px; font-size: 16px; border-radius: 5px; border: 2px solid #3498db; background: white; cursor: pointer; }
+        
+        .part-tabs { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+        .part-tab { padding: 10px 25px; cursor: pointer; background: #e0e0e0; border-radius: 5px; font-weight: bold; border: none; transition: 0.3s; }
+        .part-tab.active { background: #3498db; color: white; }
+        .part-tab:hover { background: #bdc3c7; }
+        /* Part 4を隠すためのクラス */
+        .hidden { display: none !important; }
+
+        /* 入力エリア */
+        .input-area { margin-top: 20px; }
+        textarea { width: 100%; height: 250px; padding: 15px; border: 1px solid #ccc; border-radius: 8px; font-size: 17px; box-sizing: border-box; resize: vertical; font-family: sans-serif; }
+        
+        .status-display { margin: 15px 0; padding: 10px; border-radius: 5px; background: #fdf9ea; border-left: 5px solid #f1c40f; font-size: 0.95em; }
+        .alert-text { color: #e74c3c; font-weight: bold; }
+
+        /* ボタン */
+        .btn-group { text-align: center; margin-top: 20px; }
+        button.main-btn { padding: 15px 40px; font-size: 18px; cursor: pointer; border: none; border-radius: 50px; color: white; transition: 0.3s; font-weight: bold; margin: 5px; }
+        .btn-chatgpt { background: #10a37f; }
+        .btn-chatgpt:hover { background: #0d8a6a; transform: translateY(-2px); }
+        .btn-copy { background: #7f8c8d; }
+        
+        .footer-note { font-size: 0.8em; color: #888; text-align: center; margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Blue MarbleⅠ Retelling Practice</h1>
+
+    <div class="selector-group">
+        <label for="lessonSelect"><strong>Lessonを選択:</strong></label>
+        <select id="lessonSelect" onchange="changeLesson()">
+            <option value="">-- 選択してください --</option>
+            <option value="L1">Lesson 1: Friendships in the Digital Age</option>
+            <option value="L2">Lesson 2: Expos: Past, Present, and Future</option>
+            <option value="L3">Lesson 3: The Fascinating World of a Professional Storyteller</option>
+            <option value="L4">Lesson 4: Changing Behavior in Unique Ways</option>
+            <option value="L5">Lesson 5: A Journey to Peace</option>
+            <option value="L6">Lesson 6: Humans Evolve with Measurements</option>
+            <option value="L7">Lesson 7: Bio-logging: Discovering Animals’ Secrets</option>
+            <option value="L8">Lesson 8: What to Do with Too Many Tourists</option>
+            <option value="L9">Lesson 9: Surviving in the Information Age</option>
+            <option value="L10">Lesson 10: The Spirit of Zen: Less Is More</option>
+        </select>
+    </div>
+
+    <div class="part-tabs" id="partTabs" style="display: none;">
+        <button class="part-tab" id="btn-P1" onclick="selectPart(1)">Part 1</button>
+        <button class="part-tab" id="btn-P2" onclick="selectPart(2)">Part 2</button>
+        <button class="part-tab" id="btn-P3" onclick="selectPart(3)">Part 3</button>
+        <button class="part-tab" id="btn-P4" onclick="selectPart(4)">Part 4</button>
+    </div>
+
+    <div class="status-display">
+        現在選択中: <span id="selectionDisplay" class="alert-text">LessonとPartを順に選択してください</span>
+    </div>
+
+    <div class="input-area">
+        <textarea id="studentInput" placeholder="Partを選んでから、ここに英語のリテリングを入力してください..."></textarea>
+    </div>
+
+    <div class="btn-group">
+        <button class="main-btn btn-chatgpt" onclick="openChatGPT()">ChatGPTで評価</button>
+        <button class="main-btn btn-copy" onclick="copyToClipboard()">プロンプトをコピー</button>
+    </div>
+    
+    <p class="footer-note">※Part 4がないLessonでは、Part 4ボタンは表示されません。</p>
+</div>
+
+<script>
+    // 教科書本文データ (Lesson 1-10)
+    const allLessonTexts = {
+        'L1': {
+            1: `You are now high school students. Some of you feel excited, and others feel nervous. “How many friends can I make?” “Can I find a true friend?” You enter the classroom and talk to some classmates. If you like each other, you can exchange social media information later. In the past, friendships grew slowly, but now it is quite different. If you become friends online, you can get in touch anytime. Moreover, social media gives you so much information about your friends—their hobbies, favorites, experiences, and so on. Thanks to social media, you can become close more quickly than ever before. This is one feature of friendships in the digital age.`,
+            2: `You have a lot of opportunities to make friends. This is another feature of friendships in the Internet age. Through social media, you can easily connect with anyone in the world. For instance, you can share your dreams and interests with more people online. Sometimes you cannot find friends with the same hobby as yours at school. However, in the online world, you can find people with similar interests. Additionally, you can share your worries or problems with online friends. Some of you don’t want to talk about your private or sensitive problems with school friends. However, if you communicate online, your “friends” may give you good advice.`,
+            3: `The world of social media has not only positive points but also negative ones. In fact, online friendships are more delicate than face-to-face friendships. For example, “friends” sometimes attack each other without thinking. They may overreact and block a person from their online group. Additionally, they may expose someone’s personal information by accident or even on purpose. Online communication sometimes makes people unhappy or sad. Therefore, you have to be very careful in the online world. Social media is quite useful if you can avoid these negative points. You can make more friends and become close more quickly. Today, there are many ways to connect with other people. How will you make friends in the digital age?`
+        },
+        'L2': {
+            1: `International Expositions, or Expos, are large public fairs to introduce ideas for our future. Each country exhibits unique products and new technologies. The first Expo was held over 170 years ago, in London in 1851. In 1867, Japan took part in its first Expo at the Paris Exposition. Visitors were fascinated by Japanese displays. They especially enjoyed ukiyoe, kimono, and a Japanese-style house. For Westerners, Asian-style life was new and interesting. After that, Japonism came into fashion around Europe. About a hundred years later, in 1970, Expo ’70 was held in Osaka. It was the first Expo in Asia. The event lasted for six months and turned out to be a great success. By the closing date, over 64 million people in total had visited it from all over the world.`,
+            2: `Since the first Expo in London, Expos have showcased human progress. We can get several benefits from Expos. Take Expo ’70 in Osaka, for example. First, we can introduce new technologies to the public. People were surprised at the wireless telephone, and called it the “dream phone.” This led to the birth of the mobile phone. Second, the host country can make economic developments. Expo visitors activated the local economy in many ways. Additionally, expressways, subways, and a monorail were built for the event. Third, some new products can become popular through Expos. One year before Expo ’70, the world’s first canned coffee went on sale in Japan. It did not attract people’s attention at first. However, it became very popular after it was introduced at the Expo.`,
+            3: `As we have seen, Expos provide many wonderful opportunities. However, the focus of Expos has been changing these days. Today, the world is facing many problems: poverty, wars, environmental issues, and so on. To deal with these problems, the United Nations set the 17 Sustainable Development Goals (SDGs) in 2015. With these goals, it hopes to make the world better by 2030 through global cooperation. Expos can be opportunities to make changes. We can solve social problems together with knowledge from around the world. Expos offer great opportunities for collaboration among countries. Therefore, they can play a role in realizing our global goals. What kind of future will you design at the next Expo?`
+        },
+        'L3': {
+            1: `“I want to be Japanese,” said the American woman at the start of the interview. Her stage name is Kyokudo Nanshun, and she is a professional kodan-shi. Kodan is a traditional style of Japanese storytelling. Kodan-shi recite Japanese historical episodes with dramatic, rhythmic chanting. They also tap a low desk with a leather-bound fan to show emphasis in the story. At university in the US, Nanshun studied Japanese hard. After she graduated, she came to Japan as an English teacher. She enjoyed kimono, iaido, and traditional performing arts such as bunraku, noh, and rakugo. One day, she attended a kodan performance for the first time, and was moved quite deeply. At that time, she thought, “This is it! I want to become a kodan-shi.” In 2013, she was given the name Kyokudo Nanshun by her master Kyokudo Nanryo IV.`,
+            2: `Nanshun discusses kodan in the interview. Interviewer: Why are you so attracted to kodan? Nanshun: There are several reasons. First, I admire the beautiful hand movements in kodan. The first time I saw a performance, the storyteller used very graceful gestures to express a blooming flower. Next, I love the expressions on the faces of kodan-shi. They can skillfully show the confidence of a samurai or the evilness of a demon. The audience can clearly imagine the kodan stories because all the characters are described so vividly. For me, kodan is a deeply creative world. Interviewer: Wow! You are really attracted to the creativity of kodan. Nanshun: Yes, but I love the kodan stories themselves as well. There are a great number of interesting characters in Japanese history. They all can be expressed so realistically by kodan-shi. I’m a big fan of Sakamoto Ryoma and I really enjoy telling stories about his dramatic life.`,
+            3: `Interviewer: Are there any difficulties in performing kodan? Nanshun: Of course. As an English speaker, there are various challenges. Some Japanese sounds like rya/ryu/ryo were especially difficult. I used to practice kodan loudly in a karaoke box so that I could master these sounds. Also, sometimes it’s hard for me to understand old Japanese. One time, I couldn’t express the nuance of ifu-rin’zen. Even after I learned the meaning in English, it was still very hard to deliver. So, I must learn more about Japan and the Japanese language. Interviewer: That makes sense. What do you think about performing for Japanese audiences? Nanshun: They are wonderful, but sometimes it is challenging to know their feelings. I usually need to make adjustments for each performance according to their mood. If they are relaxed, I can perform freely. However, if they are a little shy, I have to work much harder to bring them into my world.`,
+            4: `Interviewer: What’s your next goal as a kodan-shi? Nanshun: Well, I want to continue my work in kodan for a long time. Therefore, I got a permanent resident visa in Japan. Japanese history is fascinating for me, but not for everyone else. So, I will continue to share the wonders of Japanese culture by performing kodan. I hope kodan will become much more popular throughout the country. Interviewer: Do you have a message for Japanese high school students? Nanshun: Yes, I do. Don’t be afraid of having dreams. Whether you succeed or not, your life will be enriched by challenging yourself. Sometimes others may disagree with you because they think your dreams are too difficult to achieve. Ryoma once said, “Even if people say negative things about me, I continue to believe in myself.” I say these words to myself every day.`
+        },
+        'L4': {
+            1: `If we need to change people’s behavior, what should we do? One common approach is a sign that tells people what to do. However, as we know from experience, signs seem to work only sometimes. We need to find some new approaches. For example, how can we get people to return file boxes properly on a shelf? Look at Picture 1. If a single line is drawn through the backs of the file boxes, people will know where to put them. How about making children put away their toys? Well, place a basketball hoop above the toy box as you see in Picture 2. Then, children will want to toss their toys into the box. These two examples are indirect ways to change people’s behavior. They encourage people to behave better willingly. Such approaches are called shikake, or triggers.`,
+            2: `Let’s look at some other examples. How can we get people to use stairs instead of escalators? An experiment was done at a train station in Sweden. The stairs were designed like piano keys. As people climbed, they made piano-like sounds with their feet. The “Piano Stairs” experiment was very successful. More people used the stairs, and thus got more exercise. There is another trigger called “The World’s Deepest Bin.” A trash bin had a sensor to make a long falling sound when people put trash in it. Many people wanted to hear it again, so they threw away more trash. This special bin collected much more trash than a regular bin. How can we create such effective triggers? Sometimes combining things in unique ways leads to new, flexible ideas. This can motivate us to act in a different, positive manner.`,
+            3: `A flexible perspective is necessary when we deal with social problems. For instance, many children in South Africa once died from diseases. It was because they didn’t wash their hands enough. To get children to wash their hands regularly, a toy was put inside each piece of soap. Children became eager to wash their hands because they wanted to get the toy. The soap used in this successful program was called “Hope Soap.” Let’s look at another example. In 1995, more than a million volunteers went to help after the Great Hanshin-Awaji Earthquake. However, it was difficult to match volunteers’ skills with victims’ needs. Later, dekimasu zekken was created to solve this problem. Volunteers wrote their skills on sheets of paper and put them on their backs. Dekimasu zekken still brings people together and promotes communication in disaster areas.`,
+            4: `As we have seen, social problems can be solved with flexible approaches like triggers. This is called “social design,” and we can see it in a number of Japanese local communities. Take as an example, Inakadate Village, a famous rice-growing area in Aomori. For many years, it didn’t have any special tourist spots. In 1993, villagers began to design rice fields as art. These beautiful fields now attract more than a quarter million visitors each year. Here is another good example. Kumamoto Castle has been raising money for renovations in an interesting way. Contributors can register their names as “castle lords.” Nearly 200 million yen was collected for its reconstruction in the six months after the 2016 earthquakes. If we want to change our communities for the better, then we need flexible approaches. Let’s take advantage of social design to improve our own communities.`
+        },
+        'L5': {
+            1: `Have you ever heard of Rwanda? It is a country with great natural beauty in central Africa. Marie Louise Kambenga, a peace activist, is from Rwanda. She was the only girl who graduated from high school in her village. She studied home economics, and after graduation, became a dressmaking teacher. In her school, there was a Japanese volunteer. She recommended Louise as a trainee in Japan. In 1993, Louise came to Fukushima as a trainee to study dressmaking. Living with a host family in Japan was a completely new experience for her. Louise was really amazed when she saw an elderly woman reading a newspaper. She had never seen such a thing! Louise was also impressed with Japan’s educational system, especially free public education for all children. In Rwanda, many poor children could not go to school. In 1994, after an interesting 10-month experience, Louise returned to her husband and children in Rwanda.`,
+            2: `Two months after her return, her life suddenly changed. One evening, Louise and her family heard a loud explosion. She did not know what was happening in her country until she received a phone call from Japan. Her host family told her that the president of Rwanda had been assassinated. The country fell into confusion. In the early 20th century, Rwandan people were divided and set against each other by Belgian rulers. These groups started to fight one another. After the assassination of the president, the situation got worse and worse. People even killed their relatives just because they were from different groups. The confusion caused a genocide, that is, the mass killing of people. Louise and her family had to escape from Rwanda. On the way to the border, there was death all around them. Shockingly, they saw young people killed right in front of them.`,
+            3: `At last, Louise and her family arrived at one of the refugee camps in the Congo. However, the camp was like hell. People could not find enough food, so they had to eat grass to stay alive. A large number of people died every day. One day, when Louise was standing in line to send a fax to Japan, a Japanese volunteer doctor spoke to her. He realized that Louise knew some Japanese because he noticed hiragana on her paper. He asked her if she could work as an interpreter in the camp. Unbelievably, when she escaped from Rwanda, her Japanese dictionary had been in her bag. This unexpected item enabled her to work as an interpreter and save many other refugees. Louise and her family stayed in the camp for six months. After that, thanks to her Japanese friends, she came to Japan again, this time with her family. She finally escaped from this horrible civil war.`,
+            4: `Louise believes that the Rwandan civil war was caused by a lack of education. People in Rwanda were easily manipulated during the war. In other words, they could not tell right from wrong. She has realized that education is the key to preventing future wars. When education can create peace in a village, then it can also build a peaceful nation. With this knowledge, Louise established a school for children in Rwanda. All children can attend this school even if they do not have money. Young people’s thinking changed after that. In the past, when children in Rwanda were asked about their dreams, they said, “Can I live until I’m a grown-up?” Now, school children in Rwanda have dreams for the future. Today, Louise lives in Japan. She survived the Rwandan genocide through education. She keeps sharing her experiences with people in both Rwanda and Japan.`
+        },
+        'L6': {
+            1: `We use various units such as meters, seconds, and grams to measure things in our daily lives. Have you ever thought about the origins of these units? History gives us some hints about the role of units in our lives. We humans have evolved by learning how to measure the world around us. The earliest recorded system of units dates back to the Old Stone Age, more than 15,000 years ago. People in those days counted and recorded how much of each food they had collected. In addition, about 5,000 years ago, Sumerians of Mesopotamia kept records of their crops and livestock. These examples show us how early humans began to build their communities. By sharing a counting system, people could measure things more clearly. Thus, they could communicate better and trade with each other more fairly.`,
+            2: `How did people originally measure the length of things around them? In ancient times, they used parts of the human body. For example, in ancient Egypt and Greece, the distance from the elbow to the tip of the middle finger was called a cubit. In those days, one cubit was around 50 centimeters long. Half a cubit was called a span. This was the distance between one’s outstretched thumb and little finger. In the same way, Japan also based measurements on the body. The units shaku and sun were imported from China into Japan. One shaku was originally the distance between a person’s thumb and middle finger. One sun was measured as the width of the thumb, which is almost equal to one inch in the US.`,
+            3: `The units for weight and volume were often based on everyday foods. In the West, grain for making bread was used to define units. Originally, one “grain” was about 0.07 grams, which equaled the weight of a single piece of grain. For larger measurements, one pound was defined as 7,000 grains. It was the average amount of grain an adult ate per day. On the other hand, in the East, units of volume originated from rice. In Japan, the volume of rice that an adult ate for one meal was defined as one go. One thousand go equaled one koku, the amount of rice an adult ate in a year. Koku was also used to measure kokudaka, how much rice a piece of land could produce. From the late 1500s through the Edo period, kokudaka represented feudal lords’ power by showing how many soldiers they could feed.`,
+            4: `Units of measurement varied from country to country, which made global trade complicated. The world needed a unified system of units. Therefore, in the 1790s, what we now call the metric system was established in France. And in the 1950s, it was modernized and adopted worldwide. The metric system introduced units we still use today: meters, grams, and others. In the past, units were based on things like the length of body parts, which were inconsistent. In contrast, the new system used consistent standards such as meridians or water. Furthermore, larger and smaller units were created by adding kilo-, milli-, or nano- to the basic units. Civilizations have evolved along with various units of measurement we have created. Today, the world is becoming smaller and faster. Can you imagine what units we will use in the future?`
+        },
+        'L7': {
+            1: `What do birds see while flying in the sky? How often do lions hunt? How do whales sleep? “Bio-logging” may provide answers to these questions. Bio-logging is a new scientific research method. It means to log data about the lives of wild animals by attaching a small recording device to each animal. A “data-logger” can provide a lot of useful information. However, some people may worry about its influence on an animal. Actually, its weight should be less than 3-5% of the animal’s weight. Moreover, it should never disturb the animal’s movements or activities. With the development of digital devices, bio-logging has become a successful research method. Data-loggers collect a wide range of data about animals: from their location to their body temperature. This is how we get important data for animal research. Now is the time when we can learn many interesting facts about animals.`,
+            2: `Bio-logging often leads to new and exciting discoveries. Let’s take an example of Weddell seals in the Antarctic. Generally, seals hunt for food more than 200 meters below sea level. However, when researchers analyzed bio-logging data about mother Weddell seals’ diving, they noticed something strange. Mother seals often swam in shallow water where there was not so much food. What were they doing? The researchers had a clear hypothesis, but they wanted proof. Thus, they attached data-loggers to the baby seals as well in order to record their movements. They noticed the pups were swimming at the same speed and depth as their mothers. Moreover, the data-logger on one mother showed images of her pup following her. From these results, the researchers were able to confirm that the mother seals were swimming in the shallow water to teach their baby seals how to swim.`,
+            3: `Bio-logging sometimes uncovers the truth about animals. We often hear cheetahs run up to 100 kilometers per hour (km/h). We might assume they always run at their full speed to catch their prey, but is it really true? Research was carried out in Namibia to examine cheetahs’ behaviors. The data-loggers recorded them hunting 70 times in total. Surprisingly, the cheetahs’ fastest speed was only 60 km/h. Moreover, the average of all the top speeds was only 30 km/h. Why were these results slower than expected? Actually, this research took place in the bush, where prey couldn’t run at its full speed. Therefore, the cheetahs didn’t have to chase it at their full speed. These results show us that cheetahs are very efficient hunters. To confirm our assumptions, we must collect a large amount of data and analyze it scientifically. That is why bio-logging can be a great tool to discover the truth about wild animals.`,
+            4: `Bio-logging can even find out what’s happening inside animals’ bodies. Generally speaking, the bigger marine animals are, the longer they can stay underwater. For example, elephant seals, which weigh more than two tons, can stay underwater for about two hours. However, penguins, despite their small body, can stay underwater for a surprisingly long time. Researchers uncovered how a penguin’s body works by recording its heart rate. On the surface of the sea, the heart rate was 288 beats per minute (bpm). It dropped to 137 bpm when the penguin began to dive. Only 95 seconds later, when it was about to reach the surface again, the heart rate was estimated to be as low as 27 bpm. According to the researchers, penguins use oxygen efficiently by slowing down their heart rate. In each of these cases, wild animals’ true behaviors were uncovered by bio-logging. This method will continue to discover animals’ secrets for years to come.`
+        },
+        'L8': {
+            1: `These days, more people are traveling than ever before. Travel can expand their world and leave them with great memories. Thanks to many visitors, tourist destinations create jobs and income. Therefore, a lot of countries around the world promote tourism. However, what is the impact of having too many visitors? Noise, traffic jams, and littering ― all these problems are caused by “overtourism.” Overtourism is a recent word meaning “too much tourism.” The word has been used since the middle of the 2010s, but the problem itself has a long history. It describes a situation where the quality of local life is getting worse because of too many tourists. Today, famous destinations around the world are trying to deal with overtourism. Tourism provides a lot of benefits, but at the same time it has too many negative effects.`,
+            2: `Many tourist sites are now suffering from overtourism. One example is Venice in Italy. It is famous for its canals and historic buildings. In 2018, there were only about 55,000 local people, but more than 20 million tourists. New hotels, restaurants, and tourist shops gradually took over local family businesses. Therefore, a lot of local people had to move to other places. Even worse, large ships caused terrible pollution around Venice. Finally, local people protested and the government made new strict rules for tourists. Another example is Boracay, a small resort island in the Philippines. It became a must-visit location because of its heavenly beaches. Tourists had been increasing every year, and there were over 2 million visitors in 2017. However, sewage water from hotels and restaurants flowed into Boracay’s blue waters. As a result, in 2018, the government temporarily closed the island to deal with the serious sewage problem.`,
+            3: `Overtourism happens when the number of tourists increases suddenly. It causes problems not only in foreign countries but also in Japan. Kamakura, a famous tourist destination in Japan, has suffered from overtourism. The trains are especially overcrowded during holiday seasons. A local man said, “Sometimes I feel as if I were stuffed into a sardine can.” In Shirakawa-go, steep-roofed houses have been lit up in winter for over 30 years. This has attracted more and more visitors recently. However, the village could not control such a large number of people. So, in 2019, it introduced a reservation system for the illuminations. In 2013, Mt. Fuji was registered as a World Heritage Site. Nowadays, there are too many people climbing the mountain. This overtourism has caused serious problems such as too much littering and heavy damage to nature. Now, visitors are encouraged to make a donation to protect the environment.`,
+            4: `How can we manage overtourism? Kyoto has approached the problem from three viewpoints: time, place, and season. Opening times were changed at some spots to deal with increasing numbers of visitors. For example, Nijo-jo Castle began to open earlier in summer than in other seasons. These changes offer tourists more opportunities to visit at different times of the day. A famous tourist site, Fushimi Inari Taisha, attracts countless visitors. Therefore, local people have started introducing nearby sake breweries. They are becoming popular among tourists. The most popular seasons in Kyoto are spring and fall. Kyoto is now promoting early summer to reduce crowds in the city. It hopes to spread the number of tourists more evenly throughout the year. Overtourism is a serious problem. However, tourism brings us many economic benefits and is essential for many communities. We should find new ways to address overtourism around the world.`
+        },
+        'L9': {
+            1: `Thanks to the Internet, we can easily get necessary information anytime and anywhere. At the same time, we are exposed to a flood of information that may be true or false. It is getting more difficult to judge if the information is reliable or not. Actually, human beings have been dealing with this kind of problem for a long time. In the late 19th century, two rival New York newspapers began to print sensational articles in order to increase sales. These articles caught people’s interest, but were not always based on reliable facts. This style of journalism grew quickly in New York, spreading to many other cities in the US. Today, the situation is even more dangerous. In this digital age, we can easily post information on the Internet, where truth and lies are all mixed together. How can we know what is real in this ocean of information?`,
+            2: `One kind of misleading information is “fake news.” The number of these false stories has been greatly increasing since social media became popular in the 2010s. Superstorm Sandy, a huge hurricane which hit the US in 2012, illustrates how fake news can spread. After it struck, countless disaster images appeared all over social media. A lot of people assumed they were about Superstorm Sandy. In fact, some of them were either exaggerated or completely unrelated to the storm. What makes people post fake news? Actually, there are various reasons. Some people post fake news to make fun of others, or occasionally even to hurt people. Others produce fake news simply to attract more visitors to their websites. Fake news is now very difficult to avoid. We must learn how to distinguish between facts and lies.`,
+            3: `Another kind of misleading information comes from the careless use of statistical data. Although it is persuasive, mishandled data can lead to confusion. Let’s look at the murder rate of a small town in the US. A local newspaper reported that it had the highest murder rate in the state, with 40 cases per 100,000 residents. This rate was equal to that of some extremely dangerous cities in the US. However, local people themselves felt that the town was very peaceful. What made the town seem so dangerous? Actually, that year, there was only one murder case in the town of about 2,500 residents. However, this was expressed as “40 murders per 100,000 residents,” which made the town look very dangerous. This example shows that the careless use of data resulted in misinformation. Therefore, we must always pay attention to how data is analyzed or expressed.`,
+            4: `Recently, some elementary schools in the US have begun to teach “news literacy” classes. They are based on critical thinking, a necessary skill to survive in the information age. Critical thinking means questioning things from various angles. It helps us separate truth from lies. Generally speaking, we can use “five Ws and one H” to explain real news logically. Who posted it? What was the writer’s purpose? Is there enough evidence to support the details of the news: When, where, and why did the incident happen? How was it examined and analyzed? If we are not sure about any of the answers, we should think again. This questioning approach also works with fake news or mishandled statistical data. Critical thinking is an invaluable skill to develop for the future. We should all become critical thinkers, because it is one of the best ways to discover the truth.`
+        },
+        'L10': {
+            1: `The spirit of zen, a Japanese form of Buddhism, is popular not only in Japan but all over the world. It has attracted a number of famous global leaders. Steve Jobs, the computer innovator, is a great example. Jobs first encountered Buddhism in India in his teens. When he was a college student, he started to practice zen under a Japanese master. From that time, he was greatly influenced by the principles of zen. Jobs created many simple yet beautiful products, which were often inspired by the spirit of zen. Additionally, the influence of zen has spread from product designs to other areas such as employee education. Some large companies have adopted the zen spirit in their professional training. One practice is called “mindfulness,” which encourages people to concentrate on their breathing. It originally comes from Buddhist meditation. According to research, mindfulness training can improve concentration, reduce stress, and increase happiness.`,
+            2: `The main concept of zen is to practice on one’s own. When monks begin training, they are required to practice the principles of zen by themselves. It is thought that the monks can learn better by practicing than by studying Buddhist scriptures. For anyone studying zen, learning from one’s own experience is more meaningful than learning from others’ experiences. This idea can be a great advantage to ordinary people who want to practice zen. Even people who do not understand Japanese can benefit from zen training. This means that zen can be practiced by anyone who is motivated. When discussing zen practices, you may think of za-zen, or sitting calmly and concentrating on your breathing. However, performing the daily chores of cleaning or cooking is also a zen practice called samu. There is nothing complicated about samu; all you need to do is concentrate on performing each activity.`,
+            3: `You sometimes may be confused when you begin your zen training. The reason may be that you cannot “gain” what you aimed for in the training. In fact, the main purpose of zen training is not to “gain” but to “lose.” Through zen training, you can learn to throw away unnecessary knowledge or ideas. You will be free from what you believed. Then, you can see things as they really are. Zen life is a very simple one. To “lose” means to live a simple life with only a few material possessions. By living this way, you will come to realize what you truly need. Moreover, you will appreciate what is important in life. Zen training gives you an opportunity to think deeply about what you live for, as well as how you live. As a result, you can develop a simple perspective in this increasingly complicated world.`,
+            4: `When you look at traditional Japanese culture, you can see the influence of zen in numerous ways. For example, in sado, or tea ceremony, the tea master welcomes guests into a small, simple tearoom. The room should have only the minimum, necessary items: a single tea bowl, a small flower vase, and a hanging scroll. In this way, the tradition of tea ceremony contains the fundamental zen principle of “less is more.” You can also see this zen principle in haiku, or Japanese-style poetry. Haiku poets express their feelings in a simple, fixed pattern. Just 5-7-5 syllables can greatly inspire your imagination. That is why so many people enjoy reading or creating these artistic works. These examples show that many aspects of Japanese culture are related to zen principles. Although society continues to evolve, zen still lies at the root of Japanese culture.`
+        }
+    };
+
+    let selectedLesson = "";
+    let selectedPart = null;
+
+    function changeLesson() {
+        selectedLesson = document.getElementById('lessonSelect').value;
+        selectedPart = null; // Reset selection
+        
+        const partTabs = document.getElementById('partTabs');
+        const display = document.getElementById('selectionDisplay');
+        const btnP4 = document.getElementById('btn-P4');
+        
+        if (selectedLesson) {
+            partTabs.style.display = 'flex';
+            display.innerText = "Partを選択してください";
+            display.classList.add('alert-text');
+            
+            // L1, L2はPart 4を隠す、それ以外は表示
+            if (selectedLesson === 'L1' || selectedLesson === 'L2') {
+                btnP4.classList.add('hidden');
+            } else {
+                btnP4.classList.remove('hidden');
+            }
+            
+        } else {
+            partTabs.style.display = 'none';
+            display.innerText = "LessonとPartを順に選択してください";
+            display.classList.add('alert-text');
+        }
+        
+        // 全ボタンのactive解除
+        document.querySelectorAll('.part-tab').forEach(b => b.classList.remove('active'));
+    }
+
+    function selectPart(p) {
+        selectedPart = p;
+        document.querySelectorAll('.part-tab').forEach(b => b.classList.remove('active'));
+        document.getElementById('btn-P' + p).classList.add('active');
+        
+        const display = document.getElementById('selectionDisplay');
+        // Lesson名を取得してきれいに表示
+        const lessonSelect = document.getElementById('lessonSelect');
+        const lessonText = lessonSelect.options[lessonSelect.selectedIndex].text;
+        
+        display.innerText = `${lessonText} / Part ${p}`;
+        display.classList.remove('alert-text');
+    }
+
+    function generatePrompt() {
+        if (!selectedLesson || !selectedPart) {
+            alert("LessonとPartの両方を選択してください。");
+            return null;
+        }
+
+        const studentText = document.getElementById('studentInput').value;
+        const originalText = allLessonTexts[selectedLesson][selectedPart];
+
+        if (!studentText.trim()) {
+            alert("リテリングの文章を入力してください。");
+            return null;
+        }
+
+        const prompt = `
+# Role: Helpful English Teacher
+# Student Level: CEFR A2-B1
+
+# Grading Criteria:
+- **A**: 60+ words AND Few mistakes AND Well-summarized.
+- **B**: 30-59 words AND Few mistakes AND Well-summarized.
+- **C**: 30+ words BUT Many mistakes OR Content deviates.
+- **D**: 29 words or fewer AND Few mistakes AND Well-summarized.
+- **E**: 29 words or fewer AND Many mistakes OR Content deviates.
+
+# Task:
+Evaluate the "My Retelling" by comparing it with the "Original Text".
+
+# Input:
+[Original: ${selectedLesson} Part ${selectedPart}]
+${originalText}
+
+[My Retelling]
+${studentText}
+
+# Output format (ALL in JAPANESE):
+1. **総合評価 (Grade)**: [A, B, C, D, or E]
+2. **語数 (Word Count)**: [Number] words
+3. **内容のフィードバック**: (内容の網羅性、誤解の有無)
+4. **添削**: (文法・語彙の修正、簡単な解説)
+5. **アドバイス**: (励ましと次のステップ)
+
+**IMPORTANT**: Please write everything in JAPANESE.
+`.trim();
+
+        return prompt;
+    }
+
+    function openChatGPT() {
+        const prompt = generatePrompt();
+        if (prompt) {
+            const encodedPrompt = encodeURIComponent(prompt);
+            window.open(`https://chatgpt.com/?q=${encodedPrompt}`, '_blank');
+        }
+    }
+
+    function copyToClipboard() {
+        const prompt = generatePrompt();
+        if (prompt) {
+            navigator.clipboard.writeText(prompt).then(() => alert("プロンプトをコピーしました。"));
+        }
+    }
+</script>
+
+</body>
+</html>
