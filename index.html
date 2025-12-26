@@ -2,45 +2,56 @@
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Blue MarbleⅠ Retelling Practice (L1-L10)</title>
     <style>
-        body { font-family: "Helvetica Neue", Arial, sans-serif; max-width: 900px; margin: 0 auto; padding: 20px; background-color: #f0f2f5; color: #333; line-height: 1.6; }
-        .container { background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
-        h1 { text-align: center; color: #2c3e50; margin-bottom: 30px; border-bottom: 3px solid #3498db; padding-bottom: 10px; }
+        /* 基本設定 */
+        body { font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; max-width: 900px; margin: 0 auto; padding: 15px; background-color: #f0f2f5; color: #333; line-height: 1.6; }
+        .container { background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        h1 { text-align: center; color: #2c3e50; margin-bottom: 20px; border-bottom: 3px solid #3498db; padding-bottom: 10px; font-size: 1.5rem; }
         
-        /* セレクター部分 */
-        .selector-group { display: flex; gap: 20px; align-items: center; margin-bottom: 25px; flex-wrap: wrap; justify-content: center; }
-        select { padding: 10px; font-size: 16px; border-radius: 5px; border: 2px solid #3498db; background: white; cursor: pointer; }
+        /* セレクター */
+        .selector-group { display: flex; flex-direction: column; gap: 10px; align-items: center; margin-bottom: 20px; }
+        select { width: 100%; max-width: 400px; padding: 12px; font-size: 16px; border-radius: 8px; border: 2px solid #3498db; background: white; cursor: pointer; -webkit-appearance: none; }
         
-        .part-tabs { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
-        .part-tab { padding: 10px 25px; cursor: pointer; background: #e0e0e0; border-radius: 5px; font-weight: bold; border: none; transition: 0.3s; }
-        .part-tab.active { background: #3498db; color: white; }
-        .part-tab:hover { background: #bdc3c7; }
-        /* Part 4を隠すためのクラス */
+        /* Partボタン */
+        .part-tabs { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 15px; }
+        .part-tab { padding: 10px 20px; flex: 1 1 40%; max-width: 100px; cursor: pointer; background: #e0e0e0; border-radius: 8px; font-weight: bold; border: none; transition: 0.2s; font-size: 14px; touch-action: manipulation; }
+        .part-tab.active { background: #3498db; color: white; transform: scale(1.05); }
         .hidden { display: none !important; }
 
-        /* 入力エリア */
-        .input-area { margin-top: 20px; }
-        textarea { width: 100%; height: 250px; padding: 15px; border: 1px solid #ccc; border-radius: 8px; font-size: 17px; box-sizing: border-box; resize: vertical; font-family: sans-serif; }
-        
-        .status-display { margin: 15px 0; padding: 10px; border-radius: 5px; background: #fdf9ea; border-left: 5px solid #f1c40f; font-size: 0.95em; }
+        /* ステータス表示 */
+        .status-display { margin: 10px 0; padding: 10px; border-radius: 5px; background: #fdf9ea; border-left: 5px solid #f1c40f; font-size: 0.9em; text-align: center; }
         .alert-text { color: #e74c3c; font-weight: bold; }
 
-        /* ボタン */
-        .btn-group { text-align: center; margin-top: 20px; }
-        button.main-btn { padding: 15px 40px; font-size: 18px; cursor: pointer; border: none; border-radius: 50px; color: white; transition: 0.3s; font-weight: bold; margin: 5px; }
-        .btn-chatgpt { background: #10a37f; }
-        .btn-chatgpt:hover { background: #0d8a6a; transform: translateY(-2px); }
-        .btn-copy { background: #7f8c8d; }
+        /* 入力エリア */
+        .input-area { margin-top: 15px; }
+        textarea { width: 100%; height: 180px; padding: 12px; border: 1px solid #ccc; border-radius: 8px; font-size: 16px; box-sizing: border-box; resize: vertical; font-family: sans-serif; -webkit-appearance: none; }
         
-        .footer-note { font-size: 0.8em; color: #888; text-align: center; margin-top: 20px; }
+        /* ボタンエリア（スマホ向けに縦並び調整） */
+        .btn-group { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
+        button.main-btn { padding: 15px; font-size: 18px; cursor: pointer; border: none; border-radius: 12px; color: white; font-weight: bold; width: 100%; touch-action: manipulation; }
+        
+        .btn-chatgpt { background: #10a37f; }
+        .btn-chatgpt:active { background: #0d8a6a; transform: scale(0.98); }
+        
+        .btn-copy { background: #7f8c8d; }
+        .btn-copy:active { background: #626e6f; transform: scale(0.98); }
+        
+        .footer-note { font-size: 0.8em; color: #888; text-align: center; margin-top: 20px; line-height: 1.4; }
+
+        /* PC向けの調整（画面幅が広い場合） */
+        @media (min-width: 600px) {
+            .part-tab { flex: initial; }
+            .btn-group { flex-direction: row; justify-content: center; }
+            button.main-btn { width: auto; padding: 15px 40px; }
+        }
     </style>
 </head>
 <body>
 
 <div class="container">
-    <h1>Blue MarbleⅠ Retelling Practice</h1>
+    <h1>Blue MarbleⅠ Retelling</h1>
 
     <div class="selector-group">
         <label for="lessonSelect"><strong>Lessonを選択:</strong></label>
@@ -67,19 +78,24 @@
     </div>
 
     <div class="status-display">
-        現在選択中: <span id="selectionDisplay" class="alert-text">LessonとPartを順に選択してください</span>
+        <span id="selectionDisplay" class="alert-text">LessonとPartを選んでください</span>
     </div>
 
     <div class="input-area">
-        <textarea id="studentInput" placeholder="Partを選んでから、ここに英語のリテリングを入力してください..."></textarea>
+        <textarea id="studentInput" placeholder="ここに英語を入力してください..."></textarea>
     </div>
 
     <div class="btn-group">
-        <button class="main-btn btn-chatgpt" onclick="openChatGPT()">ChatGPTで評価</button>
+        <button class="main-btn btn-chatgpt" onclick="openChatGPT()">ChatGPTを開く</button>
         <button class="main-btn btn-copy" onclick="copyToClipboard()">プロンプトをコピー</button>
     </div>
     
-    <p class="footer-note">※Part 4がないLessonでは、Part 4ボタンは表示されません。</p>
+    <p class="footer-note">
+        <strong>【スマホの方へ】</strong><br>
+        「ChatGPTを開く」でうまくいかない場合は、<br>
+        <strong>「プロンプトをコピー」</strong>を押してから、<br>
+        ChatGPTアプリを開いて貼り付けてください。
+    </p>
 </div>
 
 <script>
@@ -150,7 +166,7 @@
 
     function changeLesson() {
         selectedLesson = document.getElementById('lessonSelect').value;
-        selectedPart = null; // Reset selection
+        selectedPart = null; 
         
         const partTabs = document.getElementById('partTabs');
         const display = document.getElementById('selectionDisplay');
@@ -161,7 +177,6 @@
             display.innerText = "Partを選択してください";
             display.classList.add('alert-text');
             
-            // L1, L2はPart 4を隠す、それ以外は表示
             if (selectedLesson === 'L1' || selectedLesson === 'L2') {
                 btnP4.classList.add('hidden');
             } else {
@@ -170,11 +185,10 @@
             
         } else {
             partTabs.style.display = 'none';
-            display.innerText = "LessonとPartを順に選択してください";
+            display.innerText = "LessonとPartを選んでください";
             display.classList.add('alert-text');
         }
         
-        // 全ボタンのactive解除
         document.querySelectorAll('.part-tab').forEach(b => b.classList.remove('active'));
     }
 
@@ -184,11 +198,13 @@
         document.getElementById('btn-P' + p).classList.add('active');
         
         const display = document.getElementById('selectionDisplay');
-        // Lesson名を取得してきれいに表示
         const lessonSelect = document.getElementById('lessonSelect');
         const lessonText = lessonSelect.options[lessonSelect.selectedIndex].text;
         
-        display.innerText = `${lessonText} / Part ${p}`;
+        // スマホ向けに短く表示
+        const shortLessonName = lessonText.split(':')[0]; // "Lesson 1" だけ取得
+        
+        display.innerText = `${shortLessonName} / Part ${p}`;
         display.classList.remove('alert-text');
     }
 
@@ -244,6 +260,7 @@ ${studentText}
         const prompt = generatePrompt();
         if (prompt) {
             const encodedPrompt = encodeURIComponent(prompt);
+            // スマホのアプリ起動を考慮し、Web版への誘導を優先しつつシンプルに
             window.open(`https://chatgpt.com/?q=${encodedPrompt}`, '_blank');
         }
     }
@@ -251,7 +268,13 @@ ${studentText}
     function copyToClipboard() {
         const prompt = generatePrompt();
         if (prompt) {
-            navigator.clipboard.writeText(prompt).then(() => alert("プロンプトをコピーしました。"));
+            navigator.clipboard.writeText(prompt)
+                .then(() => alert("プロンプトをコピーしました！\nChatGPTアプリを開いて貼り付けてください。"))
+                .catch(err => {
+                    // 古いスマホやセキュリティ制限でコピーできない場合の対策
+                    alert("コピーに失敗しました。テキストを手動でコピーしてください。");
+                    console.error('Copy failed', err);
+                });
         }
     }
 </script>
